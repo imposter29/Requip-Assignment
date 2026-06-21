@@ -1,5 +1,6 @@
 import mysql from 'mysql2/promise';
 import logger from '../utils/logger';
+import { getSslConfig } from './ssl';
 
 /**
  * Shared MySQL connection pool (mysql2/promise).
@@ -10,6 +11,7 @@ export const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'user_management',
+  ssl: getSslConfig(),
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

@@ -10,6 +10,9 @@ build/
 .env
 .env.local
 
+# TLS certificates (e.g. managed-DB CA certs) — never commit
+*.pem
+
 # Test coverage
 coverage/
 

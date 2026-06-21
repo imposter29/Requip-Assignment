@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import mysql from 'mysql2/promise';
 import logger from '../utils/logger';
+import { getSslConfig } from './ssl';
 
 /**
  * Migration script.
@@ -48,6 +49,7 @@ const migrate = async (): Promise<void> => {
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
+    ssl: getSslConfig(),
     multipleStatements: true,
   });
 
